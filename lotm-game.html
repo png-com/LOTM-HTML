@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beyonder playground</title>
+    <style>
+body { font-family: system-ui, sans-serif; background: #0c0e1c; color: #f4f1ea; margin: 0; padding: 0.5rem; }
+main.card { max-width: 480px; margin: 1rem auto; padding: 1.2rem; background: #161a30; border-radius: 12px; }
+h1 { font-size: 1.4rem; color: #e2c480; margin: 0.2rem 0; }
+h2 { font-size: 1.2rem; color: #e2c480; }
+.muted { color: #9aa0bd; font-size: 0.9rem; }
+.seq { font-size: 1.3rem; margin: 0.5rem 0; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+label { display: block; margin: 0.5rem 0; }
+input, select, button { font: inherit; padding: 0.55rem 0.8rem; border-radius: 8px; border: 1px solid #3a4070; background: #0c0e1c; color: #f4f1ea; }
+button { background: #2a3366; cursor: pointer; }
+button.danger { background: #4a1f2a; }
+.log { list-style: none; padding: 0; margin: 0.6rem 0; color: #cfd3ea; font-size: 0.95rem; }
+.log li { padding: 0.2rem 0; border-bottom: 1px solid #222848; }
+
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+// Generated from the bot's RAW pathway table by tools/check_against_bot.py. Index 0 = Sequence 9.
+const PATHWAYS = [
+  {
+    "key": "fool",
+    "emoji": "🃏",
+    "sequences": [
+      "Seer",
+      "Clown",
+      "Magician",
+      "Faceless",
+      "Marionettist",
+      "Bizarro Sorcerer",
+      "Scholar of Yore",
+      "Miracle Invoker",
+      "Attendant of Mysteries",
+      "Fool"
+    ]
+  },
+  {
+    "key": "error",
+    "emoji": "🐛",
+    "sequences": [
+      "Marauder",
+      "Swindler",
+      "Cryptologist",
+      "Prometheus",
+      "Dream Stealer",
+      "Parasite",
+      "Mentor of Deceit",
+      "Trojan Horse of Destiny",
+      "Worm of Time",
+      "Error"
+    ]
+  },
+  {
+    "key": "door",
+    "emoji": "🚪",
+    "sequences": [
+      "Apprentice",
+      "Trickmaster",
+      "Astrologer",
+      "Scribe",
+      "Traveler",
+      "Secrets Sorcerer",
+      "Wanderer",
+      "Planeswalker",
+      "Key of Stars",
+      "Door"
+    ]
+  },
+  {
+    "key": "visionary",
+    "emoji": "👁️",
+    "sequences": [
+      "Spectator",
+      "Telepathist",
+      "Psychiatrist",
+      "Hypnotist",
+      "Dreamwalker",
+      "Manipulator",
+      "Dream Weaver",
+      "Discerner",
+      "Author",
+      "Visionary"
+    ]
+  },
+  {
+    "key": "sun",
+    "emoji": "☀️",
+    "sequences": [
+      "Bard",
+      "Light Suppliant",
+      "Solar High Priest",
+      "Notary",
+      "Priest of Light",
+      "Unshadowed",
+      "Justice Mentor",
+      "Lightseeker",
+      "White Angel",
+      "Sun"
+    ]
+  },
+  {
+    "key": "tyrant",
+    "emoji": "⚡",
+    "sequences": [
+      "Sailor",
+      "Folk of Rage",
+      "Seafarer",
+      "Wind-blessed",
+      "Ocean Songster",
+      "Cataclysmic Interrer",
+      "Sea King",
+      "Calamity",
+      "Thunder God",
+      "Tyrant"
+    ]
+  },
+  {
+    "key": "hanged man",
+    "emoji": "🩸",
+    "sequences": [
+      "Secrets Suppliant",
+      "Listener",
+      "Shadow Ascetic",
+      "Rose Bishop",
+      "Shepherd",
+      "Black Knight",
+      "Trinity Templar",
+      "Profane Presbyter",
+      "Dark Angel",
+      "Hanged Man"
+    ]
+  },
+  {
+    "key": "white tower",
+    "emoji": "📖",
+    "sequences": [
+      "Reader",
+      "Student of Ratiocination",
+      "Detective",
+      "Polymath",
+      "Mysticism Magister",
+      "Prophet",
+      "Cognizer",
+      "Wisdom Angel",
+      "Omniscient Eye",
+      "White Tower"
+    ]
+  },
+  {
+    "key": "darkness",
+    "emoji": "🌑",
+    "sequences": [
+      "Sleepless",
+      "Midnight Poet",
+      "Nightmare",
+      "Soul Assurer",
+      "Spirit Warlock",
+      "Nightwatcher",
+      "Horror Bishop",
+      "Servant of Concealment",
+      "Knight of Misfortune",
+      "Darkness"
+    ]
+  },
+  {
+    "key": "death",
+    "emoji": "💀",
+    "sequences": [
+      "Corpse Collector",
+      "Gravedigger",
+      "Spirit Medium",
+      "Spirit Guide",
+      "Gatekeeper",
+      "Undying",
+      "Ferryman",
+      "Death Consul",
+      "Pale Emperor",
+      "Death"
+    ]
+  },
+  {
+    "key": "twilight giant",
+    "emoji": "🛡️",
+    "sequences": [
+      "Warrior",
+      "Pugilist",
+      "Weapon Master",
+      "Dawn Paladin",
+      "Guardian",
+      "Demon Hunter",
+      "Silver Knight",
+      "Glory",
+      "Hand of God",
+      "Twilight Giant"
+    ]
+  },
+  {
+    "key": "demoness",
+    "emoji": "🕸️",
+    "sequences": [
+      "Assassin",
+      "Instigator",
+      "Witch",
+      "Pleasure",
+      "Affliction",
+      "Despair",
+      "Unaging",
+      "Catastrophe",
+      "Apocalypse",
+      "Demoness"
+    ]
+  },
+  {
+    "key": "red priest",
+    "emoji": "🔥",
+    "sequences": [
+      "Hunter",
+      "Provoker",
+      "Pyromaniac",
+      "Conspirer",
+      "Reaper",
+      "Iron-blooded Knight",
+      "War Bishop",
+      "Weather Warlock",
+      "Conqueror",
+      "Red Priest"
+    ]
+  },
+  {
+    "key": "hermit",
+    "emoji": "🔮",
+    "sequences": [
+      "Mystery Pryer",
+      "Melee Scholar",
+      "Warlock",
+      "Scrolls Professor",
+      "Constellations Master",
+      "Mysticologist",
+      "Clairvoyant",
+      "Sage",
+      "Knowledge Emperor",
+      "Hermit"
+    ]
+  },
+  {
+    "key": "paragon",
+    "emoji": "⚙️",
+    "sequences": [
+      "Savant",
+      "Archaeologist",
+      "Appraiser",
+      "Artisan",
+      "Astronomer",
+      "Alchemist",
+      "Arcane Scholar",
+      "Knowledge Magister",
+      "Illuminator",
+      "Paragon"
+    ]
+  },
+  {
+    "key": "wheel of fortune",
+    "emoji": "🎲",
+    "sequences": [
+      "Monster",
+      "Robot",
+      "Lucky One",
+      "Calamity Priest",
+      "Winner",
+      "Misfortune Mage",
+      "Chaoswalker",
+      "Soothsayer",
+      "Snake of Mercury",
+      "Wheel of Fortune"
+    ]
+  },
+  {
+    "key": "moon",
+    "emoji": "🌙",
+    "sequences": [
+      "Apothecary",
+      "Beast Tamer",
+      "Vampire",
+      "Potions Professor",
+      "Scarlet Scholar",
+      "Shaman King",
+      "High Summoner",
+      "Life-Giver",
+      "Beauty Goddess",
+      "Moon"
+    ]
+  },
+  {
+    "key": "mother",
+    "emoji": "🌿",
+    "sequences": [
+      "Planter",
+      "Doctor",
+      "Harvest Priest",
+      "Biologist",
+      "Druid",
+      "Ancient Alchemist",
+      "Pallbearer",
+      "Desolate Matriarch",
+      "Naturewalker",
+      "Mother"
+    ]
+  },
+  {
+    "key": "chained",
+    "emoji": "⛓️",
+    "sequences": [
+      "Prisoner",
+      "Lunatic",
+      "Werewolf",
+      "Zombie",
+      "Wraith",
+      "Puppet",
+      "Disciple of Silence",
+      "Ancient Bane",
+      "Abomination",
+      "Chained"
+    ]
+  },
+  {
+    "key": "abyss",
+    "emoji": "😈",
+    "sequences": [
+      "Criminal",
+      "Unwinged Angel",
+      "Serial Killer",
+      "Devil",
+      "Desire Apostle",
+      "Demon",
+      "Blatherer",
+      "Bloody Archduke",
+      "Filthy Monarch",
+      "Abyss"
+    ]
+  },
+  {
+    "key": "black emperor",
+    "emoji": "👑",
+    "sequences": [
+      "Lawyer",
+      "Barbarian",
+      "Briber",
+      "Baron of Corruption",
+      "Mentor of Disorder",
+      "Earl of the Fallen",
+      "Frenzied Mage",
+      "Duke of Entropy",
+      "Prince of Abolition",
+      "Black Emperor"
+    ]
+  },
+  {
+    "key": "justiciar",
+    "emoji": "⚖️",
+    "sequences": [
+      "Arbiter",
+      "Sheriff",
+      "Interrogator",
+      "Judge",
+      "Disciplinary Paladin",
+      "Imperative Mage",
+      "Chaos Hunter",
+      "Balancer",
+      "Hand of Order",
+      "Justiciar"
+    ]
+  }
+];
+
+// Saves the player in this browser only (localStorage). Nothing goes to a server.
+const KEY = "beyonder-web-v1";
+
+function load(storage) {
+  try {
+    const raw = storage.getItem(KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null; // corrupt save: start fresh
+  }
+}
+
+function save(storage, player) {
+  storage.setItem(KEY, JSON.stringify(player));
+}
+
+function erase(storage) {
+  storage.removeItem(KEY);
+}
+
+const R = (() => {
+// Game rules, copied from lotm_bot_battlefield.py. Pure functions: no DOM, no storage.
+// tools/check_against_bot.py verifies the numbers below against the bot source.
+
+const NEEDED = [0, 100, 350, 800, 1600, 3000, 5500, 9000, 15000, 25000]; // index 0 = Sequence 9
+const CHANCE = [0, 90, 80, 70, 60, 45, 35, 25, 15, 5];                   // advance success %
+const MAXSP = [100, 150, 220, 320, 450, 700, 1000, 1500, 2200, 3500];    // spirit by step
+const TRAIN_WAIT = 10;     // seconds between trainings (bot: COOLDOWN)
+const DAILY_WAIT = 86400;  // (bot: DAILY_WAIT)
+const HUNT_WAIT = 3600;    // (bot: HUNT_WAIT)
+const FIGHT_WAIT = 600;    // (bot: CD fight)
+const POWER_COST = 40;     // spirit for a pathway power (bot: power)
+const CHARACTERISTIC_CHANCE = 0.07; // chance a won fight gives a characteristic (bot: 0.07)
+
+// Pathways that may exchange characteristics (bot: GROUPS).
+const GROUPS = [
+  ["fool", "error", "door"],
+  ["visionary", "sun", "tyrant", "white tower", "hanged man"],
+  ["darkness", "death", "twilight giant"],
+  ["demoness", "red priest"],
+  ["hermit", "paragon"],
+  ["mother", "moon"],
+  ["chained", "abyss"],
+  ["black emperor", "justiciar"],
+  ["wheel of fortune"],
+];
+
+// Creatures of the Northern Continent (bot: CREATURES). name, level, xp, pounds.
+const CREATURES = [
+  { name: "Sewer Ghoul", lv: 0, xp: 8, money: 20 },
+  { name: "Fog Wraith", lv: 2, xp: 18, money: 40 },
+  { name: "Masked Cultist", lv: 4, xp: 30, money: 70 },
+];
+
+function level(xp) {
+  let lv = 0;
+  NEEDED.forEach((need, i) => { if (xp >= need) lv = i; });
+  return lv;
+}
+
+function sequence(xp) {
+  return 9 - level(xp);
+}
+
+function related(a, b) {
+  return GROUPS.some((g) => g.includes(a) && g.includes(b));
+}
+
+function newPlayer(name, pathway) {
+  return { name, pathway, xp: 0, pounds: 100, chars: [], wait: {} };
+}
+
+// Seconds still to wait for a cooldown; 0 means ready.
+function remaining(p, key, now, wait) {
+  if (p.wait[key] === undefined) return 0; // never used: ready now
+  return Math.max(0, p.wait[key] + wait - now);
+}
+
+function stamp(p, key, now) {
+  p.wait[key] = now;
+}
+
+function train(p, now) {
+  const left = remaining(p, "train", now, TRAIN_WAIT);
+  if (left > 0) return { ok: false, wait: left };
+  stamp(p, "train", now);
+  p.xp += 1;
+  return { ok: true };
+}
+
+function daily(p, now) {
+  const left = remaining(p, "daily", now, DAILY_WAIT);
+  if (left > 0) return { ok: false, wait: left };
+  stamp(p, "daily", now);
+  const money = 100 + 25 * level(p.xp);
+  p.pounds += money;
+  return { ok: true, money };
+}
+
+function hunt(p, now, rng = Math.random) {
+  const left = remaining(p, "hunt", now, HUNT_WAIT);
+  if (left > 0) return { ok: false, wait: left };
+  stamp(p, "hunt", now);
+  const money = 20 + Math.floor(rng() * 61); // 20..80, like the bot
+  p.pounds += money;
+  return { ok: true, money };
+}
+
+// Advance one step with a characteristic. Mirrors the bot's advance().
+function advance(p, now, rng = Math.random) {
+  const cur = level(p.xp);
+  if (cur >= 9) return { ok: false, reason: "summit" };
+  const target = cur + 1;
+  const gap = NEEDED[target] - NEEDED[cur];
+  if (p.xp - NEEDED[cur] < Math.floor(gap / 2)) {
+    return { ok: false, reason: "digest", need: NEEDED[cur] + Math.floor(gap / 2) };
+  }
+  const usable = p.chars
+    .filter((c) => related(c.path, p.pathway) && c.lv >= target)
+    .sort((a, b) => a.lv - b.lv);
+  if (usable.length === 0) return { ok: false, reason: "characteristic", target };
+  const used = usable[0];
+  p.chars.splice(p.chars.indexOf(used), 1);
+  const roll = Math.floor(rng() * 100) + 1;
+  if (roll <= CHANCE[target]) {
+    p.xp = NEEDED[target];
+    return { ok: true, success: true, sequence: 9 - target };
+  }
+  p.xp = Math.max(NEEDED[cur], p.xp - Math.floor(gap / 4));
+  return { ok: true, success: false, sequence: 9 - cur };
+}
+
+// Start a creature battle. Returns the battle, or the wait time if still recovering.
+function startFight(p, now, rng = Math.random) {
+  const left = remaining(p, "fight", now, FIGHT_WAIT);
+  if (left > 0) return { ok: false, wait: left };
+  stamp(p, "fight", now);
+  const lv = level(p.xp);
+  const pool = CREATURES.filter((c) => c.lv <= lv + 2);
+  const pick = (pool.length ? pool : CREATURES.slice(0, 1))[Math.floor(rng() * (pool.length || 1))];
+  const hp = 90 + 55 * pick.lv;
+  return {
+    ok: true,
+    battle: {
+      beast: { name: pick.name, lv: pick.lv, hp, max: hp, atk: 13 + 5 * pick.lv },
+      me: { hp: 100 + 25 * lv, max: 100 + 25 * lv, atk: 16 + 4 * lv, sp: MAXSP[lv], spmax: MAXSP[lv] },
+      reward: { xp: pick.xp, money: pick.money },
+      log: [],
+      over: null,
+    },
+  };
+}
+
+const swing = (base, rng) => Math.round(base * (0.85 + 0.3 * rng()));
+
+// One player action in a battle. action: "strike" | "power" | "flee".
+function battleAct(p, b, action, rng = Math.random) {
+  if (b.over) return b;
+  const { me, beast } = b;
+  if (action === "flee") {
+    b.over = "fled";
+    b.log.push("You run.");
+    return b;
+  }
+  if (action === "power") {
+    if (me.sp < POWER_COST) { b.log.push("Not enough spirit."); return b; }
+    me.sp -= POWER_COST;
+    const dmg = swing(me.atk * 1.5, rng);
+    beast.hp -= dmg;
+    b.log.push(`Pathway power hits for ${dmg}.`);
+  } else {
+    const dmg = swing(me.atk, rng);
+    beast.hp -= dmg;
+    b.log.push(`You strike for ${dmg}.`);
+  }
+  if (beast.hp <= 0) {
+    b.over = "won";
+    p.xp += b.reward.xp;
+    p.pounds += b.reward.money;
+    b.log.push(`${beast.name} is slain: +${b.reward.xp} XP, +£${b.reward.money}.`);
+    if (rng() < CHARACTERISTIC_CHANCE) {
+      p.chars.push({ path: p.pathway, lv: Math.max(1, beast.lv) });
+      b.log.push("It leaves a characteristic behind.");
+    }
+    return b;
+  }
+  const hit = swing(beast.atk, rng);
+  me.hp -= hit;
+  b.log.push(`${beast.name} hits you for ${hit}.`);
+  if (me.hp <= 0) {
+    b.over = "lost";
+    const lost = Math.min(p.pounds, Math.floor(b.reward.money / 2));
+    p.pounds -= lost;
+    b.log.push(`You crawl away, £${lost} lighter.`);
+    return b;
+  }
+  me.sp = Math.min(me.spmax, me.sp + Math.floor(me.spmax / 10));
+  return b;
+}
+return { NEEDED, CHANCE, MAXSP, TRAIN_WAIT, DAILY_WAIT, HUNT_WAIT, FIGHT_WAIT, POWER_COST, CHARACTERISTIC_CHANCE, GROUPS, CREATURES, level, sequence, related, newPlayer, remaining, train, daily, hunt, advance, startFight, battleAct };
+})();
+
+
+const root = document.getElementById("app");
+const storage = window.localStorage;
+let player = load(storage);
+let battle = null;
+let log = [];
+
+const now = () => Date.now() / 1000;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (secs) => (secs >= 3600 ? `${Math.ceil(secs / 3600)}h` : secs >= 60 ? `${Math.ceil(secs / 60)}m` : `${Math.ceil(secs)}s`);
+const pathwayInfo = (key) => PATHWAYS.find((p) => p.key === key);
+
+function note(text) {
+  log = [text, ...log].slice(0, 8);
+}
+
+function act(result, okText) {
+  if (result.ok) note(okText(result));
+  else if (result.wait) note(`Wait ${fmt(result.wait)}.`);
+  else if (result.reason === "digest") note(`Your potion is not digested yet. Reach ${result.need} XP first.`);
+  else if (result.reason === "characteristic") note("You need a related characteristic of the right strength. Win fights to find them.");
+  else if (result.reason === "summit") note("You have reached the top.");
+  save(storage, player);
+  render();
+}
+
+function xpBar() {
+  const lv = R.level(player.xp);
+  if (lv >= 9) return "MAX";
+  const lo = R.NEEDED[lv], hi = R.NEEDED[lv + 1];
+  return `${player.xp} / ${hi} XP`;
+}
+
+function renderStart() {
+  const options = PATHWAYS.map((p) => `<option value="${esc(p.key)}">${esc(p.emoji)} ${esc(p.key)}</option>`).join("");
+  root.innerHTML = `
+    <main class="card">
+      <h1>Beyonder playground</h1>
+      <p class="muted">Start a new Beyonder. Your progress is saved in this browser only.</p>
+      <label>Name <input id="name" maxlength="20" value="Klein"></label>
+      <label>Pathway <select id="pathway">${options}</select></label>
+      <button id="begin">Begin</button>
+    </main>`;
+  document.getElementById("begin").onclick = () => {
+    const name = document.getElementById("name").value.trim() || "Beyonder";
+    player = R.newPlayer(name, document.getElementById("pathway").value);
+    save(storage, player);
+    note("You become a Beyonder.");
+    render();
+  };
+}
+
+function renderBattle() {
+  const { me, beast } = battle;
+  const hp = (v, max) => `${Math.max(0, v)} / ${max}`;
+  const last = battle.log.slice(-3).map((l) => `<li>${esc(l)}</li>`).join("");
+  const over = battle.over;
+  const pathName = pathwayInfo(player.pathway).sequences[R.level(player.xp)];
+  root.innerHTML = `
+    <main class="card">
+      <h2>Fight: ${esc(beast.name)} (Seq ${9 - beast.lv})</h2>
+      <p>Beast HP ${hp(beast.hp, beast.max)}</p>
+      <p>Your HP ${hp(me.hp, me.max)} · Spirit ${me.sp} / ${me.spmax}</p>
+      <ul class="log">${last}</ul>
+      ${over ? `<button id="done">Back</button>` : `
+        <div class="row">
+          <button id="strike">Strike</button>
+          <button id="power">${esc(pathName)} (${R.POWER_COST} spirit)</button>
+          <button id="flee">Flee</button>
+        </div>`}
+    </main>`;
+  const fight = (action) => () => {
+    R.battleAct(player, battle, action);
+    if (battle.over) { note(battle.log.join(" ")); battle = null; }
+    save(storage, player);
+    render();
+  };
+  if (over) document.getElementById("done").onclick = () => { battle = null; render(); };
+  else {
+    document.getElementById("strike").onclick = fight("strike");
+    document.getElementById("power").onclick = fight("power");
+    document.getElementById("flee").onclick = fight("flee");
+  }
+}
+
+function renderMain() {
+  const p = pathwayInfo(player.pathway);
+  const seq = R.sequence(player.xp);
+  const chars = player.chars.length ? player.chars.map((c) => `${esc(c.path)} Seq ${9 - c.lv}`).join(", ") : "none";
+  root.innerHTML = `
+    <main class="card">
+      <h1>${esc(player.name)}</h1>
+      <p class="muted">${esc(p.emoji)} ${esc(player.pathway)} pathway</p>
+      <p class="seq">Sequence ${seq}: ${esc(p.sequences[R.level(player.xp)])}</p>
+      <p>${xpBar()} · £${player.pounds}</p>
+      <p class="muted">Characteristics: ${chars}</p>
+      <div class="row">
+        <button id="train">Train (+1 XP)</button>
+        <button id="daily">Daily</button>
+        <button id="hunt">Hunt</button>
+        <button id="fight">Fight</button>
+        <button id="advance">Advance</button>
+      </div>
+      <ul class="log">${log.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+      <p><button id="reset" class="danger">Start a new Beyonder</button></p>
+    </main>`;
+  document.getElementById("train").onclick = () => act(R.train(player, now()), () => "You meditate. +1 XP.");
+  document.getElementById("daily").onclick = () => act(R.daily(player, now()), (r) => `Allowance: +£${r.money}.`);
+  document.getElementById("hunt").onclick = () => act(R.hunt(player, now()), (r) => `You explore and find £${r.money}.`);
+  document.getElementById("advance").onclick = () => act(R.advance(player, now()), (r) =>
+    r.success ? `You advance to Sequence ${r.sequence}!` : "The ritual fails. You lose a characteristic and some XP.");
+  document.getElementById("fight").onclick = () => {
+    const started = R.startFight(player, now());
+    if (!started.ok) return act(started, () => "");
+    battle = started.battle;
+    save(storage, player);
+    render();
+  };
+  document.getElementById("reset").onclick = () => {
+    if (confirm("Start over? This deletes your Beyonder in this browser.")) {
+      erase(storage);
+      player = null;
+      log = [];
+      render();
+    }
+  };
+}
+
+function render() {
+  if (!player) return renderStart();
+  if (battle) return renderBattle();
+  renderMain();
+}
+
+render();
+    </script>
+  </body>
+</html>
